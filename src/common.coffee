@@ -45,10 +45,12 @@ quotedPair = Parse.all [
 
 export { quotedPair }
 
-# what can go inside a quoted string
-# qdtext = HTAB / SP / "!" / %x23-5B ; '#'-'['
-#   / %x5D-7E ; ']'-'~'
-#   / obs-text
+###
+what can go inside a quoted string
+qdtext = HTAB / SP / "!" / %x23-5B ; '#'-'['
+  / %x5D-7E ; ']'-'~'
+  / obs-text
+###
 
 qdtext = Parse.any [
   htab
@@ -61,7 +63,7 @@ qdtext = Parse.any [
 
 export { qdtext }
 
-dquote = Parse.text '"'
+dquote = Parse.text "\""
 
 export { dquote }
 
@@ -142,12 +144,14 @@ authScheme = Parse.pipe [
 
 export { authScheme }
 
-# scheme + either an encoded value or a list of parameters
-# credentials = auth-scheme [ 1*SP ( token68 / [ auth-param *( OWS ","
-#  OWS auth-param ) ] ) ]
-# ; as list
-# ; https://www.rfc-editor.org/rfc/rfc9110.html#section-11.4
-# credentials = auth-scheme [ 1*SP ( token68 / #auth-param ) ]
+###
+scheme + either an encoded value or a list of parameters
+credentials = auth-scheme [ 1*SP ( token68 / [ auth-param *( OWS ","
+ OWS auth-param ) ] ) ]
+; as list
+; https://www.rfc-editor.org/rfc/rfc9110.html#section-11.4
+credentials = auth-scheme [ 1*SP ( token68 / #auth-param ) ]
+###
 
 commaDelimited = Parse.all [
   ows
@@ -176,7 +180,7 @@ credentials = Parse.pipe [
         ]
       ]
       Parse.first
-    ]  
+    ]
   ]
   Parse.merge
 ]
@@ -209,7 +213,7 @@ export { parameter }
 parameterList = Parse.pipe [
   Parse.list semicolonDelimited, parameter
   Parse.map ( values ) -> Object.fromEntries values
-] 
+]
 
 export { parameterList }
 

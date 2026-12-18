@@ -3,7 +3,7 @@ import * as Parse from "@dashkite/parse"
 
 import { token } from "./common"
 
-$ = 
+$ =
   space: " "
   tab: "\t"
   assign: "="
@@ -12,8 +12,8 @@ $ =
   comma: ","
 
 unquote = ( state ) ->
-  if ( state.current.startsWith '"' ) && ( state.current.endsWith '"' )
-    state.current = state.current[1...-1]
+  if ( state.current.startsWith "\"" ) && ( state.current.endsWith "\"" )
+    state.current = state.current[ 1...-1 ]
   state
 
 finish = ( state ) ->
@@ -45,7 +45,7 @@ scan = Scan.make "start",
   scheme:
 
     default: Scan.append
-  
+
     [ $.space ]: wsScheme = Scan.pipe [
       Scan.skip
       Scan.trim
@@ -82,7 +82,7 @@ scan = Scan.make "start",
     ]
 
   "maybe-value":
-  
+
     default: Scan.pipe [
       Scan.buffer
       Scan.trim
@@ -102,7 +102,7 @@ scan = Scan.make "start",
     ]
 
     end: endToken
-  
+
   value:
 
     default: Scan.append
@@ -158,7 +158,7 @@ scan = Scan.make "start",
 
     default: Scan.append
 
-    [ $.assign]: name
+    [ $.assign ]: name
 
   escape:
 
@@ -182,7 +182,7 @@ format = ({ scheme, parameters, token }) ->
         # JSON.stringify escapes quotes
         value = JSON.stringify value
       result.push "#{key}=#{value}"
-    "#{ scheme } #{result.join ', '}"
+    "#{ scheme } #{result.join ", "}"
   else if scheme? && token?
     "#{ scheme } #{ token }"
   else if scheme?

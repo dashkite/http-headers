@@ -19,8 +19,8 @@ do ->
   print await test "HTTP Headers", do ->
 
     for header, subscenarios of scenarios
-      
-      test header, do ({ parse, format } = {}) -> 
+
+      test header, do ({ parse, format } = {}) ->
 
         { parse, format } = Headers[ header ]
 
@@ -29,11 +29,11 @@ do ->
           if header == "Link"
 
             test scenario.name, [
-              
-              test "parse", -> 
+
+              test "parse", ->
                 got = compact parse scenario.input
                 assert.deepEqual scenario.expect, got
-              
+
               test "format", ->
                 assert.deepEqual scenario.expect,
                   compact parse format scenario.expect
@@ -42,11 +42,11 @@ do ->
           else
 
             test scenario.name, [
-              
-              test "parse", -> 
+
+              test "parse", ->
                 got = compact parse scenario.input
                 assert.deepEqual scenario.expect, got
-              
+
               test "format", ->
                 assert.deepEqual scenario.expect,
                   compact parse format scenario.expect
@@ -68,10 +68,10 @@ do ->
               # credentials and decoding on the client
               test "credentials", ->
                 assert.deepEqual scenario.expect,
-                  parse JSON.parse convert 
+                  parse JSON.parse convert
                     from: "base64"
                     to: "utf8"
-                    convert 
+                    convert
                       from: "utf8"
                       to: "base64",
                       JSON.stringify expand "${ credential }",

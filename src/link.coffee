@@ -47,7 +47,7 @@ format = ( links ) ->
               "#{ key }=#{ value }"
             catch
               "#{ key }=#{ JSON.stringify value }"
-        "<#{ uri }>; #{_result.join '; '}"
+        "<#{ uri }>; #{_result.join "; "}"
       else
         "<#{ uri }>"
   result.join ", "
